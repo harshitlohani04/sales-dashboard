@@ -1,6 +1,7 @@
 "use client"
 import React, { useRef, useState, useCallback } from 'react'
 import Papa from 'papaparse'
+import { useRouter } from "next/navigation";
 
 export default function UploadPanel(){
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -27,6 +28,7 @@ export default function UploadPanel(){
 
   const uploadFileToBackend = async (file: File) => {
     const formData = new FormData()
+    const router = useRouter();
     formData.append("file", file)
     let res=null
     let data=""
@@ -49,7 +51,9 @@ export default function UploadPanel(){
       setStatus('Upload failed at response level: ' + (e instanceof Error ? e.message : String(e)))
       return
     }
-    console.log(data)
+    if (status.startsWith('Upload successful')) {
+      router.push("/charts")
+    }
   };
 
 
@@ -118,7 +122,7 @@ export default function UploadPanel(){
         {/* RIGHT: Placeholder panel */}
         <aside className="rounded-lg bg-white p-6 shadow-lg">
           <h4 className="text-lg font-semibold">Quick preview</h4>
-          <p className="mt-2 text-sm text-slate-600">This panel can show a preview, quick insights, or instructions. For now it's placeholder content.</p>
+          <p className="mt-2 text-sm text-slate-600">This panel can show a preview, quick insights, or instructions. For now it&apos;s placeholder content.</p>
           <div className="mt-4 space-y-3">
             <div className="rounded-md bg-slate-50 p-3">
               <strong>Tip:</strong> Use the sample CSV to try the uploader quickly.
